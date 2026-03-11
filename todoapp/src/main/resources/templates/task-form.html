@@ -1,0 +1,136 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title th:text="${isEdit} ? 'Modifier la Tâche' : 'Nouvelle Tâche'">
+    Tâche
+  </title>
+  <link rel="stylesheet" th:href="@{/style.css}" />
+</head>
+
+<body>
+<div class="container">
+  <!-- En-tête - Change selon si création ou modification -->
+  <div class="header">
+    <h1 th:text="${isEdit} ? '✏️ Modifier la Tâche' : '➕ Nouvelle Tâche'">
+      Nouvelle Tâche
+    </h1>
+    <p
+            th:text="${isEdit} ? 'Mettez à jour les informations de votre tâche' : 'Créez une nouvelle tâche à effectuer'"
+    ></p>
+  </div>
+
+  <!-- Formulaire -->
+  <div class="form-container">
+    <h2
+            th:text="${isEdit} ? 'Informations de la tâche à modifier' : 'Informations de la tâche'"
+    >
+      Informations de la tâche
+    </h2>
+
+    <!-- Formulaire pour modification -->
+    <form
+            th:if="${isEdit}"
+            th:action="@{/tasks/edit/{id}(id=${task.id})}"
+            th:object="${task}"
+            method="post"
+    >
+      <!-- Champ Titre -->
+      <div class="form-group">
+        <label for="titre">Titre *</label>
+        <input
+                type="text"
+                id="titre"
+                name="titre"
+                th:field="*{titre}"
+                placeholder="Entrez le titre de la tâche"
+                required
+        />
+        <span
+                class="error"
+                th:if="${#fields.hasErrors('titre')}"
+                th:errors="*{titre}"
+        ></span>
+      </div>
+
+      <!-- Champ Description -->
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea
+                id="description"
+                name="description"
+                th:field="*{description}"
+                placeholder="Décrivez votre tâche en détail..."
+                required
+        ></textarea>
+        <span
+                class="error"
+                th:if="${#fields.hasErrors('description')}"
+                th:errors="*{description}"
+        ></span>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          💾 Mettre à jour
+        </button>
+        <a th:href="@{/tasks}" class="btn btn-danger">✖ Annuler</a>
+      </div>
+    </form>
+
+    <!-- Formulaire pour création -->
+    <form
+            th:unless="${isEdit}"
+            th:action="@{/tasks}"
+            th:object="${task}"
+            method="post"
+    >
+      <!-- Champ Titre -->
+      <div class="form-group">
+        <label for="titre">Titre *</label>
+        <input
+                type="text"
+                id="titre"
+                name="titre"
+                th:field="*{titre}"
+                placeholder="Entrez le titre de la tâche"
+                required
+        />
+        <span
+                class="error"
+                th:if="${#fields.hasErrors('titre')}"
+                th:errors="*{titre}"
+        ></span>
+      </div>
+
+      <!-- Champ Description -->
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea
+                id="description"
+                name="description"
+                th:field="*{description}"
+                placeholder="Décrivez votre tâche en détail..."
+                required
+        ></textarea>
+        <span
+                class="error"
+                th:if="${#fields.hasErrors('description')}"
+                th:errors="*{description}"
+        ></span>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          💾 Enregistrer
+        </button>
+        <a th:href="@{/tasks}" class="btn btn-danger">✖ Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

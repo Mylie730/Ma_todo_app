@@ -1,0 +1,100 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ma Todo List</title>
+    <link rel="stylesheet" th:href="@{/style.css}" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- En-tête -->
+      <div class="header">
+        <h1>📋 Ma Todo List</h1>
+        <p>Gérez vos tâches simplement</p>
+      </div>
+
+      <!-- Barre d'actions -->
+      <div class="actions-bar">
+        <h2>Mes Tâches</h2>
+        <a th:href="@{/tasks/new}" class="btn btn-primary">➕ Nouvelle Tâche</a>
+      </div>
+
+      <!-- Liste des tâches -->
+      <div class="task-table">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Titre</th>
+              <th>Description</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Vérification si la liste est vide -->
+            <tr th:if="${#lists.isEmpty(tasks)}">
+              <td colspan="5" class="empty-state">
+                <p>Aucune tâche pour le moment</p>
+                <a th:href="@{/tasks/new}" class="btn btn-primary"
+                  >Créer ma première tâche</a
+                >
+              </td>
+            </tr>
+
+            <!-- Boucle sur les tâches -->
+            <tr th:each="task : ${tasks}">
+              <td th:text="${task.id}">1</td>
+              <td th:text="${task.titre}">Titre de la tâche</td>
+              <td th:text="${task.description}">Description de la tâche</td>
+              <td>
+                <span
+                  class="status"
+                  th:classappend="${task.status == T(com.todoapp.entity.TaskStatus).TERMINE} ? 'status-termine' : 'status-en-cours'"
+                  th:text="${task.status == T(com.todoapp.entity.TaskStatus).TERMINE} ? 'Terminé' : 'En cours'"
+                >
+                  En cours
+                </span>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <!-- Bouton Modifier -->
+                  <a
+                    th:href="@{/tasks/edit/{id}(id=${task.id})}"
+                    class="btn btn-primary btn-small"
+                  >
+                    ✏️ Modifier
+                  </a>
+
+                  <!-- Bouton Terminer (si pas encore terminé) -->
+                  <a
+                    th:if="${task.status != T(com.todoapp.entity.TaskStatus).TERMINE}"
+                    th:href="@{/tasks/complete/{id}(id=${task.id})}"
+                    class="btn btn-success btn-small"
+                  >
+                    ✓ Terminer
+                  </a>
+
+                  <!-- Bouton Supprimer -->
+                  <a
+                    th:href="@{/tasks/delete/{id}(id=${task.id})}"
+                    class="btn btn-danger btn-small"
+                    onclick="
+                      return confirm(
+                        'Êtes-vous sûr de vouloir supprimer cette tâche?',
+                      );
+                    "
+                  >
+                    🗑 Supprimer
+                  </a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
